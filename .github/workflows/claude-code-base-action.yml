@@ -1,0 +1,46 @@
+name: Claude Code Base Action
+
+# Startet Claude Code manuell aus dem "Actions"-Tab mit einem frei wählbaren Prompt.
+# Nur Personen mit Schreibrechten am Repository können diesen Workflow auslösen,
+# deshalb erreicht hier kein ungeprüfter Input (Issues, Fork-PRs) den Agenten.
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Prompt für Claude Code"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  claude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Claude Code Base Action
+        id: claude
+        uses: anthropics/claude-code-base-action@beta
+        with:
+          prompt: ${{ inputs.prompt }}
+          claude_args: '--allowedTools "Bash(git:*),Read,Glob,Grep"'
+          # Repository-Secret unter Settings → Secrets and variables → Actions anlegen.
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Alternative zum API-Key (Claude Pro/Max-Abo, Token via `claude setup-token`):
+          # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+      - name: Ergebnis zusammenfassen
+        if: always()
+        env:
+          CONCLUSION: ${{ steps.claude.outputs.conclusion }}
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          {
+            echo "### Claude Code"
+            echo "- Ergebnis: ${CONCLUSION:-unbekannt}"
+            echo "- Ausführungslog: ${EXECUTION_FILE:-nicht vorhanden}"
+          } >> "$GITHUB_STEP_SUMMARY"
