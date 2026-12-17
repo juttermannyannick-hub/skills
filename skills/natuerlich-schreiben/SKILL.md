@@ -1,6 +1,6 @@
 ---
 name: natuerlich-schreiben
-description: "Schreibt und überarbeitet Texte so, dass sie inhaltlich stimmen und natürlich klingen statt nach Chatbot, ohne KI-Floskeln, Werbesprache, aufgeblähte Bedeutung, Gedankenstrich-Flut, Fettdruck, Emoji-Deko, erfundene Details oder Chat-Reste, und prüft Angaben, Daten und Rechtschreibung. Grundlage ist die Wikipedia-Seite „Anzeichen für KI-generierte Inhalte“. Immer verwenden, sobald der Nutzer einen Text zum Weiterverwenden möchte, auch wenn er den Skill nicht nennt: E-Mail oder Mail, Antwort auf eine Nachricht, WhatsApp-, Slack- oder LinkedIn-Nachricht, Brief, Bewerbung, Anschreiben, Caption, Social-Media-Post, Bio, Produktbeschreibung, Einladung, Glückwunsch, Rede, Blogartikel, Newsletter, Ankündigung oder „einen Text für …“. Ebenso bei „schreib mal kurz“, „formulier das“, „mach das schöner“ oder „überarbeite meinen Text“. Gilt für deutsche und englische Texte (email, caption, post, message, cover letter). Nicht für Code, Commit-Messages oder normale Chat-Antworten auf Fragen."
+description: "Immer nutzen, wenn der Nutzer eine Mail, Nachricht, Caption, einen Post oder anderen Text möchte. Schreibt natürlich statt nach KI, ohne Floskeln, und prüft Angaben, Daten und Rechtschreibung."
 ---
 
 # Natürlich schreiben
@@ -8,6 +8,10 @@ description: "Schreibt und überarbeitet Texte so, dass sie inhaltlich stimmen u
 Der Text soll klingen, als hätte ihn ein Mensch mit Sprachgefühl für genau diesen Anlass geschrieben. Chatbot-Texte verraten sich durch wiederkehrende Muster: Floskeln, aufgeblähte Bedeutung, Werbeton, überladene Formatierung, Reste aus dem Chat. Leser merken das, oft ohne es benennen zu können, und reagieren mit Misstrauen oder überfliegen den Text. Eine Mail, die nach Vorlage klingt, wird schlechter beantwortet als eine kurze, konkrete.
 
 Die Muster unten stammen aus der Wikipedia-Seite „Wikipedia:Anzeichen für KI-generierte Inhalte“ und ihrer englischen Vorlage „Wikipedia:Signs of AI writing“. Es geht um gutes Schreiben: Ohne diese Muster wird ein Text kürzer, konkreter und ehrlicher.
+
+## Wofür
+
+Für jeden Text, den der Nutzer weiterverwenden will, auch wenn er den Skill nicht nennt: E-Mail, Antwort auf eine Nachricht, WhatsApp-, Slack- oder LinkedIn-Nachricht, Brief, Bewerbung, Anschreiben, Caption, Social-Media-Post, Bio, Produktbeschreibung, Einladung, Glückwunsch, Rede, Blogartikel, Newsletter, Ankündigung. Ebenso bei „schreib mal kurz“, „formulier das“, „mach das schöner“ oder „überarbeite meinen Text“, auf Deutsch wie auf Englisch. Nicht für Code, Commit-Messages oder normale Chat-Antworten auf Fragen.
 
 ## Vorgehen
 
@@ -70,7 +74,8 @@ Betreff, Anrede und Gruß gehören in eine Mail, das ist kein KI-Merkmal. Auffä
 
 - Den fertigen Text klar abgesetzt liefern, sodass er direkt kopiert werden kann. Im Text selbst stehen keine Chat-Sätze wie „Hier ist dein Text“, „Ich hoffe, das hilft!“ oder „Möchtest du, dass ich …?“.
 - Davor höchstens ein kurzer Satz. Danach nur, was der Nutzer vor dem Verschicken wissen muss: markierte Lücken, Widersprüche in seinen Angaben, wichtige Annahmen. Ein Satz pro Punkt.
-- Keine drei Varianten ungefragt. Liegt eine echte Alternative nahe (förmlicher oder lockerer), sie in einem Satz anbieten.
+- Bei Captions zwei Vorschläge liefern, die sich im Ansatz unterscheiden (etwa einer schlicht beschreibend, einer mit Augenzwinkern). Beide klar getrennt und jeweils direkt kopierbar, ohne Fettdruck oder Überschriften im Caption-Text.
+- Bei allen anderen Texten eine Fassung, keine Varianten ungefragt. Liegt eine echte Alternative nahe (förmlicher oder lockerer), sie in einem Satz anbieten.
 
 ## Richtigkeit prüfen
 

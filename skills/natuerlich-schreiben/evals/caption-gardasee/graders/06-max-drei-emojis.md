@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Die Caption enthält höchstens drei Emojis
+Jede Caption enthält höchstens drei Emojis
