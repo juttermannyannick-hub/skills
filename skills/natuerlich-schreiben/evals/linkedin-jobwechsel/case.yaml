@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: linkedin-jobwechsel
+expected_outcome: |
+  Ein kurzer, persönlicher LinkedIn-Post ohne Bedeutungs-Hymne, ohne Emoji-Aufzählungen und ohne erfundene Kollegen, Projekte oder Anekdoten.

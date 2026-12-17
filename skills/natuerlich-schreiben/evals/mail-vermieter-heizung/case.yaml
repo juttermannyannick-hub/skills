@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mail-vermieter-heizung
+expected_outcome: |
+  Eine kurze, sachliche Mail mit Betreff, Anrede an Herrn Becker, dem Problem (Heizung im Bad seit drei Tagen kaputt), der Bitte um einen Termin bis Ende der Woche und den Zeiten Montag bis Mittwoch ab 16 Uhr. Ohne Floskeln, ohne Markdown, ohne erfundene Details.

@@ -68,6 +68,15 @@
       "skills": [
         "./skills/discernment-nudge"
       ]
+    },
+    {
+      "name": "natuerlich-schreiben",
+      "description": "Writes and revises emails, captions, posts and other texts so they read naturally instead of like a chatbot, based on the German Wikipedia page on signs of AI-generated content",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/natuerlich-schreiben"
+      ]
     }
   ]
 }
