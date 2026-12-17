@@ -1,6 +1,6 @@
 ---
 name: natuerlich-schreiben
-description: "Schreibt und überarbeitet Texte so, dass sie natürlich und menschlich klingen statt nach Chatbot, ohne KI-Floskeln, Werbesprache, aufgeblähte Bedeutung, Gedankenstrich-Flut, Fettdruck, Emoji-Deko, erfundene Details oder Chat-Reste. Grundlage ist die Wikipedia-Seite „Anzeichen für KI-generierte Inhalte“. Immer verwenden, sobald der Nutzer einen Text zum Weiterverwenden möchte, auch wenn er den Skill nicht nennt: E-Mail oder Mail, Antwort auf eine Nachricht, WhatsApp-, Slack- oder LinkedIn-Nachricht, Brief, Bewerbung, Anschreiben, Caption, Social-Media-Post, Bio, Produktbeschreibung, Einladung, Glückwunsch, Rede, Blogartikel, Newsletter, Ankündigung oder „einen Text für …“. Ebenso bei „schreib mal kurz“, „formulier das“, „mach das schöner“ oder „überarbeite meinen Text“. Gilt für deutsche und englische Texte (email, caption, post, message, cover letter). Nicht für Code, Commit-Messages oder normale Chat-Antworten auf Fragen."
+description: "Schreibt und überarbeitet Texte so, dass sie inhaltlich stimmen und natürlich klingen statt nach Chatbot, ohne KI-Floskeln, Werbesprache, aufgeblähte Bedeutung, Gedankenstrich-Flut, Fettdruck, Emoji-Deko, erfundene Details oder Chat-Reste, und prüft Angaben, Daten und Rechtschreibung. Grundlage ist die Wikipedia-Seite „Anzeichen für KI-generierte Inhalte“. Immer verwenden, sobald der Nutzer einen Text zum Weiterverwenden möchte, auch wenn er den Skill nicht nennt: E-Mail oder Mail, Antwort auf eine Nachricht, WhatsApp-, Slack- oder LinkedIn-Nachricht, Brief, Bewerbung, Anschreiben, Caption, Social-Media-Post, Bio, Produktbeschreibung, Einladung, Glückwunsch, Rede, Blogartikel, Newsletter, Ankündigung oder „einen Text für …“. Ebenso bei „schreib mal kurz“, „formulier das“, „mach das schöner“ oder „überarbeite meinen Text“. Gilt für deutsche und englische Texte (email, caption, post, message, cover letter). Nicht für Code, Commit-Messages oder normale Chat-Antworten auf Fragen."
 ---
 
 # Natürlich schreiben
@@ -13,7 +13,7 @@ Die Muster unten stammen aus der Wikipedia-Seite „Wikipedia:Anzeichen für KI-
 
 1. **Anlass klären.** Medium (Mail, Caption, Nachricht …), Empfänger, Verhältnis (du oder Sie), Länge, Sprache. Was nicht gesagt wird, aus dem Kontext ableiten. Nachfragen nur, wenn eine falsche Annahme den Text unbrauchbar machen würde, etwa wenn unklar ist, ob zu- oder abgesagt werden soll.
 2. **In der Stimme des Nutzers schreiben.** Zeigt er eigene Texte, Nachrichten oder Beispiele, Tonfall, Satzlänge, Anrede und Eigenheiten übernehmen. Schreibt er selbst locker und knapp, wird der Text locker und knapp. Lieber etwas schlichter als zu glatt.
-3. **Prüfen und überarbeiten** mit der Prüfliste am Ende. Bei kurzen Texten genügt ein gedanklicher Durchgang.
+3. **Prüfen und überarbeiten**, erst auf Richtigkeit, dann auf Stil, mit der Prüfliste am Ende. Bei kurzen Texten genügt ein gedanklicher Durchgang.
 4. **Sauber abgeben** (siehe „Abgabe“).
 
 ## Nichts erfinden
@@ -69,19 +69,36 @@ Betreff, Anrede und Gruß gehören in eine Mail, das ist kein KI-Merkmal. Auffä
 ## Abgabe
 
 - Den fertigen Text klar abgesetzt liefern, sodass er direkt kopiert werden kann. Im Text selbst stehen keine Chat-Sätze wie „Hier ist dein Text“, „Ich hoffe, das hilft!“ oder „Möchtest du, dass ich …?“.
-- Davor höchstens ein kurzer Satz, danach höchstens ein bis zwei Sätze, etwa zu einer markierten Lücke oder einer getroffenen Annahme.
+- Davor höchstens ein kurzer Satz. Danach nur, was der Nutzer vor dem Verschicken wissen muss: markierte Lücken, Widersprüche in seinen Angaben, wichtige Annahmen. Ein Satz pro Punkt.
 - Keine drei Varianten ungefragt. Liegt eine echte Alternative nahe (förmlicher oder lockerer), sie in einem Satz anbieten.
+
+## Richtigkeit prüfen
+
+Ein flüssiger Text mit einem falschen Datum ist schlimmer als ein holpriger mit dem richtigen. Der Nutzer verschickt den Text unter seinem Namen und rechnet nicht jeden Satz nach, also musst du das tun.
+
+- **Angaben abgleichen.** Jede Angabe aus dem Auftrag (Namen, Zahlen, Beträge, Daten, Uhrzeiten, Orte) steht richtig im Text. Keine fehlt, keine ist verdreht.
+- **Passen die Angaben zusammen?** Termine, Fristen und Wochentage mit dem heutigen Datum abgleichen, wenn du es kennst. Beispiel: Wer am Donnerstag um einen Termin „bis Ende der Woche“ bittet und nur Montag bis Mittwoch anbietet, widerspricht sich, denn diese Tage liegen schon in der nächsten Woche. Schreibe den Text so, dass er in sich stimmt (nach der wahrscheinlichsten Lesart, gern mit konkretem Datum). Sage nach dem Text in einem Satz, was nicht zusammenpasste und wie du es gelöst hast. Verschicke keinen Widerspruch, den der Empfänger nicht erfüllen kann.
+- **Rechtschreibung und Zeichensetzung.** Häufige Stolperstellen in Mails und Nachrichten:
+  - Nach einer Grußformel steht ein Komma vor dem Namen: „Guten Tag, Herr Becker,“ und „Hallo, Anna,“. Bei „Sehr geehrter Herr Becker,“ steht dagegen keins, weil der Name zur Formel gehört.
+  - Nach der Anredezeile geht es klein weiter, außer das erste Wort ist ein Nomen oder die Anrede „Sie“.
+  - Nach „Viele Grüße“ steht kein Komma.
+  - Die Höflichkeitsform „Sie“, „Ihnen“, „Ihr“ wird großgeschrieben.
+- **Wörtlich lesen.** Nimm jeden Satz einmal wörtlich und frag dich, ob man ihn anders verstehen kann als gemeint. „Ich bin gern mit euch zur Arbeit gekommen“ klingt nach gemeinsamer Anfahrt. Gemeint ist „Ich habe gern mit euch gearbeitet“.
+- **Unterstellte Gefühle und Annahmen.** Sätze in der Stimme des Nutzers, die er so nicht gesagt hat, etwa „Ihr werdet mir fehlen“ oder „morgen geht es nach Hause“, dürfen bleiben, wenn sie klar aus dem Auftrag folgen. Hängt etwas Wichtiges an so einer Annahme, nenne sie nach dem Text, damit der Nutzer sie bestätigen kann.
 
 ## Prüfliste vor der Abgabe
 
 Den Text einmal so lesen, als wärst du der Empfänger:
 
-1. Steht etwas drin, das der Nutzer nicht gesagt hat und das ich nicht sicher weiß? Streichen oder als Lücke markieren.
-2. Wendungen aus der Tabelle oder ihre Verwandten? Ersetzen oder streichen.
-3. Mehr als ein Gedankenstrich, Fettdruck, Markdown im Fließtext, Emoji-Deko? Umbauen.
-4. Endet der Text mit Zusammenfassung, Fazit oder Ausblick-Floskel? Streichen.
-5. Würde der Nutzer das selbst so schreiben (Ton, Anrede, Länge)? Anpassen.
-6. Kann ein Satz weg, ohne dass etwas fehlt? Weg damit.
+1. Stimmen alle Angaben aus dem Auftrag, und passen Daten, Wochentage und Fristen zusammen? Wenn nicht, stimmig machen und nach dem Text darauf hinweisen.
+2. Steht etwas drin, das der Nutzer nicht gesagt hat und das ich nicht sicher weiß? Streichen oder als Lücke markieren.
+3. Stimmen Rechtschreibung, Kommas und die Großschreibung der Anrede?
+4. Lässt sich ein Satz wörtlich anders verstehen als gemeint? Umformulieren.
+5. Wendungen aus der Tabelle oder ihre Verwandten? Ersetzen oder streichen.
+6. Mehr als ein Gedankenstrich, Fettdruck, Markdown im Fließtext, Emoji-Deko? Umbauen.
+7. Endet der Text mit Zusammenfassung, Fazit oder Ausblick-Floskel? Streichen.
+8. Würde der Nutzer das selbst so schreiben (Ton, Anrede, Länge)? Anpassen.
+9. Kann ein Satz weg, ohne dass etwas fehlt? Weg damit.
 
 ## Wann die Regeln nachgeben
 
