@@ -68,6 +68,25 @@
       "skills": [
         "./skills/discernment-nudge"
       ]
+    },
+    {
+      "name": "founder-skills",
+      "description": "Eleven skills that test a business before launch: board, competitors, consumer panel, pricing, offer, CFO, marketing, brand, ops, launch and business plan. By Jake Schincariol, MIT.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/founder-board",
+        "./skills/founder-competitors",
+        "./skills/founder-consumer",
+        "./skills/founder-pricing",
+        "./skills/founder-offer",
+        "./skills/founder-cfo",
+        "./skills/founder-marketing",
+        "./skills/founder-brand",
+        "./skills/founder-ops",
+        "./skills/founder-launch",
+        "./skills/founder-plan"
+      ]
     }
   ]
 }
