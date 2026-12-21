@@ -77,6 +77,25 @@
       "skills": [
         "./skills/natuerlich-schreiben"
       ]
+    },
+    {
+      "name": "day-trader",
+      "description": "Eleven day-trading skills by Jake Schincariol (MIT): chart scanner, news, entry and exit timing, a 10,000-run time machine, risk and budget checks, order tickets (paper trading by default, never without your yes), alerts, earnings and Congress trade disclosures",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/trader-scanner",
+        "./skills/trader-news",
+        "./skills/trader-entry",
+        "./skills/trader-exit",
+        "./skills/trader-timemachine",
+        "./skills/trader-risk",
+        "./skills/trader-budget",
+        "./skills/trader-broker",
+        "./skills/trader-alerts",
+        "./skills/trader-analyst",
+        "./skills/trader-pelosi"
+      ]
     }
   ]
 }
