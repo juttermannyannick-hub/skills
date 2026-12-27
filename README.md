@@ -28,6 +28,16 @@ Many skills in this repo are open source (Apache 2.0). We've also included the d
 - [./spec](./spec): The Agent Skills specification
 - [./template](./template): Skill template
 
+## Founder skills
+
+The eleven `skills/founder-*` folders come from [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) (commit `fd9385b`, MIT license, a copy in each folder as `LICENSE.txt`). They test a business idea before launch. Run them in this order; each reads what the others wrote into a `founder/` folder in your project:
+
+```
+board -> competitors -> consumer -> pricing -> offer -> cfo -> marketing -> brand -> ops -> launch -> plan
+```
+
+Install them as one plugin with `/plugin install founder-skills@anthropic-agent-skills`, or copy the folders into `~/.claude/skills/` for plain `/founder-board` names. Keep all eleven folders side by side: `founder-offer`, `founder-pricing` and `founder-plan` use files from their sibling folders. The Python tools need Python 3.8 or newer and use only the standard library.
+
 # Try in Claude Code, Claude.ai, and the API
 
 ## Claude Code
