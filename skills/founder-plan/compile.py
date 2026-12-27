@@ -7,7 +7,7 @@ computed from the numbers, never written by hand:
 
     Profitable   every check that has data passes
     Not yet      at least one check fails (each failure is listed with its number)
-    Incomplete   there are no numbers yet (run founder-cfo first)
+    Incomplete   there are no numbers yet, or a cost list is missing (run founder-cfo first)
 
 The checks:
     1. each unit earns money before fixed costs        (founder/numbers.json)
@@ -93,7 +93,10 @@ def verdict(d, min_buy_rate=0.25):
         r = panel["buy_rate"]
         checks.append((r >= min_buy_rate, "%d of %d simulated buyers buy (%.0f%%, the bar is %.0f%%)." % (
             panel["buys"], panel["answered"], r * 100, min_buy_rate * 100)))
-    if numbers is None:
+    if numbers and numbers["missing_costs"]:
+        checks.insert(0, (False, "Costs missing in numbers.json: %s. The profit figures below leave them out."
+                          % ", ".join(numbers["missing_costs"])))
+    if numbers is None or numbers["missing_costs"]:
         v = "Incomplete"
     elif all(ok for ok, _ in checks):
         v = "Profitable"
@@ -115,7 +118,7 @@ def compile_plan(d, min_buy_rate=0.25):
     L.append("")
     for ok, text in checks:
         L.append("- %s %s" % ("✓" if ok else "✗", text))
-    if v == "Incomplete":
+    if numbers is None:
         L.append("- No numbers yet. Run /founder-cfo, then compile again.")
     L.append("")
     if numbers:

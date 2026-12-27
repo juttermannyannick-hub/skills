@@ -28,7 +28,9 @@ The input (see example.json in this folder):
                       (optional; default = plan_per_day every month)
 
 Every number in the report comes from that file. Nothing is looked up or
-guessed. If a field is missing the tool says so instead of filling it in.
+guessed. A cost list that is missing (variable, fixed_monthly, startup) is a red
+flag, and founder-plan then calls the plan Incomplete. An empty list [] means
+"there are none of these costs".
 
 --price and --volume run a what-if without editing the file: --price replaces
 the price, --volume scales every volume (0.8 = 20 percent fewer sales).
@@ -42,6 +44,10 @@ import sys
 
 class NumbersError(Exception):
     pass
+
+
+COST_FIELDS = (("variable", "costs per unit"), ("fixed_monthly", "monthly fixed costs"),
+               ("startup", "startup spend"))
 
 
 def _money(v):
@@ -128,7 +134,10 @@ def analyse(spec, price=None, volume=1.0):
     cash_needed = -lowest
 
     capacity = spec.get("capacity_per_day")
+    missing = [label for field, label in COST_FIELDS if spec.get(field) is None]
     flags = []
+    if missing:
+        flags.append("Costs missing: %s. They count as zero here, so every profit figure is too high." % ", ".join(missing))
     if contribution <= 0:
         flags.append("Each unit loses money before rent and salaries: the price is below the variable cost.")
     if capacity is not None and breakeven_day > float(capacity):
@@ -147,9 +156,9 @@ def analyse(spec, price=None, volume=1.0):
         "plan_per_day": plan, "margin_at_plan": margin_at_plan, "breakeven_per_day": breakeven_day,
         "capacity_per_day": capacity, "year1_revenue": year_revenue, "year1_profit": year_profit,
         "year1_after_startup": year_profit - startup, "payback_month": payback_month,
-        "cash_needed": cash_needed, "months": months, "flags": flags,
-        "variable_items": spec.get("variable", []), "fixed_items": spec.get("fixed_monthly", []),
-        "startup_items": spec.get("startup", []),
+        "cash_needed": cash_needed, "months": months, "flags": flags, "missing_costs": missing,
+        "variable_items": spec.get("variable") or [], "fixed_items": spec.get("fixed_monthly") or [],
+        "startup_items": spec.get("startup") or [],
     }
 
 
@@ -160,7 +169,7 @@ def sensitivity(spec):
     rows.append(("Price -10%", analyse(spec, price=base["price"] * 0.9)))
     rows.append(("Volume -20%", analyse(spec, volume=0.8)))
     worse = json.loads(json.dumps(spec))
-    for it in worse.get("variable", []):
+    for it in worse.get("variable") or []:
         it["cost"] = float(it["cost"]) * 1.15
     rows.append(("Unit costs +15%", analyse(worse)))
     return rows

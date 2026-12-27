@@ -57,7 +57,8 @@ element of the stack moves which score.
 ## Step 5: re-test it
 
 Write the new offer into `founder/pitch.md` (keep the old one as
-`founder/pitch-v1.md`) and run `/founder-consumer --quick` with the same seed.
+`founder/pitch-v1.md`) and run `/founder-consumer` with the same seed
+and the same number of buyers; otherwise the two buy rates are not comparable.
 Report the buy rate before and after and which objections dropped. If nothing
 moved, say so: the problem may be the market or the price, not the offer.
 

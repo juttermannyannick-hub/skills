@@ -99,7 +99,7 @@ its job.
 
 `founder/idea.md`, `founder/board/` (brief and three memos), `founder/board.md`.
 Then say the vote in one line and suggest the next step: `/founder-competitors`
-to see who is already there, or `/founder-consumer` to put it in front of 100
+to see who is already there, or `/founder-consumer` to put it in front of 20
 simulated buyers.
 
 ## Where the pack goes next

@@ -28,8 +28,8 @@ of a generic playbook.
 - `founder/numbers.json`: what a customer is worth, which caps what you can spend to
   win one.
 
-If none of these exist, say what is missing and offer to run `/founder-consumer
---quick` first. Do not invent an audience.
+If none of these exist, say what is missing and offer to run `/founder-consumer`
+first. Do not invent an audience.
 
 ## Step 2: positioning
 

@@ -1,21 +1,21 @@
 ---
 name: founder-consumer
 description: >-
-  The consumer panel. Spins up a swarm of buyer sub-agents (default 100, --quick
-  for 20) trained on the user's target customer, each with a different income,
+  The consumer panel. Spins up a swarm of buyer sub-agents (default 20, --n 100
+  for a full panel) trained on the user's target customer, each with a different income,
   age, buying behaviour and objection, shows every one the same pitch, and runs
-  the business through 100 buyer scenarios to see who buys, who doesn't, and why.
+  the business past all of them to see who buys, who doesn't, and why.
   Tallies the answers into buy rates by segment, the reasons people pass in their
   own words, what would flip a no, and price answers for founder-pricing. Use when
   the user says "would people buy this", "test it on customers", "run the
   consumer panel", "simulate buyers", "who is my customer", or "validate demand".
-argument-hint: "[--n 100 | --quick] [--seed S]"
+argument-hint: "[--n 20] [--seed S]"
 ---
 
 # founder-consumer
 
 The craziest part of the pack. Instead of guessing whether people will buy, you
-ask a hundred of them, each one a sub-agent playing a specific buyer drawn from
+ask a panel of them, each one a sub-agent playing a specific buyer drawn from
 your target customer. You are the moderator. You never answer for a buyer.
 
 What the user typed after `/founder-consumer`: `$ARGUMENTS`
@@ -57,12 +57,17 @@ superlatives, nothing the business cannot deliver. Every buyer sees exactly this
 
 ## Step 3: deal and run
 
+Run 20 buyers unless the user asks for more. Each buyer is one sub-agent, so before
+a bigger panel (100 is 100 sub-agents) say how many it is and wait for a yes.
+
 ```bash
-PANEL init --customer founder/customer.json --pitch founder/pitch.md --n 100
+PANEL init --customer founder/customer.json --pitch founder/pitch.md --n 20
 PANEL prompts
 ```
 
-`init` deals the persona cards (same seed, same cards; the seed is recorded).
+`init` deals the persona cards (same seed and same `--n`, same cards; both are
+recorded). With a new pitch, customer, seed or size it first moves the last round to
+`founder/panel/round-<k>/`, so old answers never count for the new pitch.
 `prompts` writes one brief per buyer and lists them in waves of 10. For each wave,
 send ONE message with one Agent tool call per buyer in that wave (the Agent tool
 is called Task in older Claude Code versions):
@@ -71,8 +76,7 @@ is called Task in older Claude Code versions):
 - `description`: `panel <id>`
 - `prompt`: `Read <brief path> and follow it exactly. It is your whole brief.`
 
-Wait for the whole wave before the next one. Claude Code runs about 10 tool calls
-at once by default, so 100 buyers is 10 waves. After the last wave:
+Wait for the whole wave before the next one. After the last wave:
 
 ```bash
 PANEL check      # lists missing or broken answers
@@ -85,8 +89,7 @@ file its own reply with `PANEL save <id>` and the reply on stdin; `save` refuses
 anything that is not a valid answer. A buyer that fails twice is left out and
 counted in the results. Never write an answer for a buyer yourself.
 
-Before a 100-buyer run, tell the user it is 100 sub-agent calls and suggest
-`--quick` (20 buyers) for a first look. Sub-agents write one file each into
+Sub-agents write one file each into
 `founder/panel/answers/`; in the default permission mode that is one approval per
 file, so suggest accept-edits mode (Shift+Tab) for the run.
 
@@ -94,7 +97,7 @@ file, so suggest accept-edits mode (Shift+Tab) for the run.
 
 `PANEL tally` writes `founder/panel/results.md` and `results.json`. Give the user:
 
-1. The headline: "40 buy · 60 pass" and the buy rate.
+1. The headline: "8 buy · 12 pass" and the buy rate.
 2. Who buys and who doesn't: the segment and behaviour rows that differ most.
 3. Why they pass: the top three reasons with one quote each, as written.
 4. What would flip a no: the most repeated answers.

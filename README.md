@@ -30,7 +30,7 @@ Many skills in this repo are open source (Apache 2.0). We've also included the d
 
 ## Founder skills
 
-The eleven `skills/founder-*` folders come from [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) (commit `fd9385b`, MIT license, a copy in each folder as `LICENSE.txt`). They test a business idea before launch. Run them in this order; each reads what the others wrote into a `founder/` folder in your project:
+The eleven `skills/founder-*` folders come from [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) (commit `fd9385b`, MIT license, a copy in each folder as `LICENSE.txt`). Changed here: missing costs make the plan Incomplete, a new panel round no longer counts old answers, and the panel defaults to 20 buyers instead of 100. They test a business idea before launch. Run them in this order; each reads what the others wrote into a `founder/` folder in your project:
 
 ```
 board -> competitors -> consumer -> pricing -> offer -> cfo -> marketing -> brand -> ops -> launch -> plan

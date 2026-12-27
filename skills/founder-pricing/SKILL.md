@@ -38,7 +38,7 @@ time). It reports:
 | PME | above this, too many will not buy at all |
 
 PMC to PME is the acceptable range. If the panel has not run, say so and offer to
-run `/founder-consumer --quick` first. Do not invent a range.
+run `/founder-consumer` first. Do not invent a range.
 
 ## Step 2: what competitors charge
 

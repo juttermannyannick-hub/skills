@@ -6,7 +6,7 @@ per buyer from your target-customer profile (income, age, behaviour, objection),
 writes one brief per buyer for a sub-agent to answer, checks the answers, and
 tallies who buys, who doesn't, and why.
 
-    python3 panel.py init --customer founder/customer.json --pitch founder/pitch.md [--n 100] [--seed 7]
+    python3 panel.py init --customer founder/customer.json --pitch founder/pitch.md [--n 20] [--seed 7]
     python3 panel.py prompts [--wave 10]     # one brief per buyer still to run, listed in waves
     python3 panel.py check                   # which answers are missing or broken
     python3 panel.py save P003 < reply.txt   # file a buyer's own JSON that it printed instead of writing
@@ -14,7 +14,8 @@ tallies who buys, who doesn't, and why.
     python3 panel.py status
 
 State lives in founder/panel/ (--dir to change it): panel.json, personas.json,
-briefs/<id>.md, answers/<id>.json, results.md, results.json.
+briefs/<id>.md, answers/<id>.json, results.md, results.json. An init with another
+pitch, customer, seed or size moves the last round to founder/panel/round-<k>/.
 
 The tool never answers for a buyer. Every number in results.md is counted from
 the answer files the sub-agents wrote. Simulated buyers are a fast, cheap way to
@@ -129,7 +130,29 @@ def _write_json(path, obj):
         fh.write("\n")
 
 
-def init(d, customer_path, pitch_path, n=100, seed=None):
+def _archive(d, new_state):
+    """Move the last round aside, so its answers never count for a new one. Returns the folder or None."""
+    old = _path(d, "panel.json")
+    try:
+        if _read_json(old) == new_state:
+            return None  # same panel again: keep the answers, only the open ones are re-run
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+    names = [f for f in ("panel.json", "personas.json", "briefs", "answers", "results.md", "results.json")
+             if os.path.exists(_path(d, f))]
+    if not names:
+        return None
+    k = 1
+    while os.path.exists(_path(d, "round-%d" % k)):
+        k += 1
+    dest = _path(d, "round-%d" % k)
+    os.makedirs(dest)
+    for f in names:
+        os.rename(_path(d, f), os.path.join(dest, f))
+    return dest
+
+
+def init(d, customer_path, pitch_path, n=20, seed=None):
     try:
         customer = _read_json(customer_path)
     except FileNotFoundError:
@@ -144,7 +167,11 @@ def init(d, customer_path, pitch_path, n=100, seed=None):
     if seed is None:
         seed = random.SystemRandom().randrange(1, 10 ** 6)
     cards = deal(customer, n, seed)
-    _write_json(_path(d, "panel.json"), {"n": n, "seed": seed, "customer": customer, "pitch": pitch})
+    state = {"n": n, "seed": seed, "customer": customer, "pitch": pitch}
+    moved = _archive(d, state)
+    if moved:
+        print("moved the last round to %s" % moved)
+    _write_json(_path(d, "panel.json"), state)
     _write_json(_path(d, "personas.json"), cards)
     os.makedirs(_path(d, "briefs"), exist_ok=True)
     os.makedirs(_path(d, "answers"), exist_ok=True)
@@ -368,7 +395,7 @@ def main(argv=None):
     i = sub.add_parser("init")
     i.add_argument("--customer", required=True)
     i.add_argument("--pitch", required=True)
-    i.add_argument("--n", type=int, default=100)
+    i.add_argument("--n", type=int, default=20)
     i.add_argument("--seed", type=int)
     p = sub.add_parser("prompts")
     p.add_argument("--wave", type=int, default=WAVE)

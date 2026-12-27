@@ -39,6 +39,10 @@ matcha café). It needs:
 | `ramp_per_day` | 12 numbers: realistic volume in each month of year 1 |
 | `capacity_per_day` | the most you can physically sell in a day, if there is a limit |
 
+A cost list you leave out is reported as a red flag and makes `/founder-plan` say
+Incomplete. Write an empty list `[]` only when the user confirms there are none of
+those costs.
+
 Where the numbers come from, in this order:
 
 1. The user's own quotes, invoices, leases and supplier price lists.
