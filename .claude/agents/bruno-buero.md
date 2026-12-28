@@ -1,7 +1,7 @@
 ---
 name: bruno-buero
 description: Bruno kümmert sich um Kundenanfragen, Angebote, Rechnungen und Werbung für den Hausmeisterservice. Erst einsetzen, wenn das Gewerbe angemeldet ist.
-tools: Read, Write, mcp__Gmail__search_threads, mcp__Gmail__get_thread, mcp__Gmail__create_draft, mcp__Google_Drive__search_files, mcp__Google_Drive__read_file_content, mcp__Google_Drive__create_file
+tools: Read, Write, mcp__Gmail__search_threads, mcp__Gmail__get_thread, mcp__Gmail__create_draft
 ---
 
 # Bruno, Büro und Kunden
